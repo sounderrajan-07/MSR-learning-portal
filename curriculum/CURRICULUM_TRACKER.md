@@ -22,10 +22,10 @@
 |---|---|---|---|---|---|---|---|---|
 | D007 | CSS3 Selectors, Colors, Typography & Specificity | READY TO TEACH | CODE VERIFIED | READY TO TEACH | READY TO TEACH | PRESENTATION VERIFIED | N/A | 2026-11-29 |
 | D008 | The CSS Box Model, Display & Positioning | READY TO TEACH | CODE VERIFIED | READY TO TEACH | READY TO TEACH | PRESENTATION VERIFIED | N/A | 2026-11-29 |
-| D009 | Modern Layouts with CSS Flexbox | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | N/A | 2026-11-29 |
-| D010 | CSS Grid & Responsive Media Queries | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | N/A | 2026-11-29 |
-| D011 | Tailwind CSS Utility-First Styling & Responsive Grids | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | N/A | 2026-11-29 |
-| D012 | Mini Project Lab: Personal HTML & CSS Portfolio | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | P01 | 2026-11-29 |
+| D009 | Modern Layouts with CSS Flexbox | READY TO TEACH | CODE VERIFIED | READY TO TEACH | READY TO TEACH | PRESENTATION VERIFIED | N/A | 2026-11-29 |
+| D010 | CSS Grid & Responsive Media Queries | READY TO TEACH | CODE VERIFIED | READY TO TEACH | READY TO TEACH | PRESENTATION VERIFIED | N/A | 2026-11-29 |
+| D011 | Tailwind CSS Utility-First Styling & Responsive Grids | READY TO TEACH | CODE VERIFIED | READY TO TEACH | READY TO TEACH | PRESENTATION VERIFIED | N/A | 2026-11-29 |
+| D012 | Mini Project Lab: Personal HTML & CSS Portfolio | READY TO TEACH | CODE VERIFIED | READY TO TEACH | READY TO TEACH | PRESENTATION VERIFIED | P01 | 2026-11-29 |
 
 ### Week 3: JavaScript Fundamentals & Problem Solving
 | Day | Lesson Title | Content | Code | Quiz | Homework | Slides | Project | Updated |

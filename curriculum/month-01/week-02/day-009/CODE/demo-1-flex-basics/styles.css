@@ -1,0 +1,4 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; }
+.center-screen { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 1rem; }
+.hero-box { max-width: 440px; padding: 2rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; text-align: center; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aarav Patel | P01 HTML &amp; CSS Portfolio</title>
+    <meta name="description" content="Personal responsive HTML5 and CSS3 portfolio of Aarav Patel." />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <strong class="brand">Aarav Patel</strong>
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="about" class="hero">
+        <h1>Full Stack MERN Developer</h1>
+        <p>Building accessible, mobile-first web applications with Semantic HTML5, CSS3, Flexbox, Grid &amp; Tailwind.</p>
+      </section>
+
+      <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+          <article class="card">
+            <span class="badge">LIVE</span>
+            <h3>Semantic HTML5 Portfolio</h3>
+            <p>Accessible multi-page site deployed on GitHub Pages.</p>
+          </article>
+          <article class="card">
+            <span class="badge">WEEK 2</span>
+            <h3>Responsive CSS3 &amp; Grid UI</h3>
+            <p>Mobile-first layouts verified across 375px–1280px.</p>
+          </article>
+          <article class="card">
+            <span class="badge">NEXT</span>
+            <h3>JavaScript Todo App</h3>
+            <p>Coming in Weeks 3–4 with DOM &amp; localStorage.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="card contact-box">
+        <h2>Contact Me</h2>
+        <form action="/contact" method="post" class="contact-form">
+          <label for="c-name">Name</label>
+          <input id="c-name" name="name" type="text" required minlength="2" />
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" required />
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Aarav Patel • Built in Month 1 Week 2</p>
+    </footer>
+  </body>
+</html>

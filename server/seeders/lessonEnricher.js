@@ -400,6 +400,160 @@ Protocol      Domain            Path     Query
       },
     ],
   },
+  9: {
+    pptUrl: '/api/v1/curriculum/month-01/week-02/day-009/DAY_009_PRESENTATION.pptx',
+    tamilNotesMarkdown: `### 1. CSS Flexbox என்றால் என்ன? (What is Flexbox?)
+- **1D Layout System:** Flexbox என்பது ஒரு **One-Dimensional (1D)** layout system. அதாவது, items-ஐ ஒரே நேரத்தில் **Row** (கிடைமட்டமாக) அல்லது **Column** (செங்குத்தாக) வரிசைப்படுத்த உதவும்.
+- **Flex Container vs Flex Items:** Parent element-க்கு \`display: flex;\` கொடுத்தால் அது **Flex Container** ஆகும். அதன் நேரடி குழந்தைகள் (direct children) **Flex Items** ஆகும்.
+
+### 2. முக்கியமான Axes (Main Axis & Cross Axis)
+- **Main Axis:** \`flex-direction\` எந்த திசையில் உள்ளதோ அதுவே Main Axis (\`row\` என்றால் horizontal, \`column\` என்றால் vertical).
+- **Cross Axis:** Main Axis-க்கு செங்குத்தாக (perpendicular) இருக்கும் அச்சு Cross Axis.
+- **\`justify-content\`** (Main Axis alignment): \`flex-start\`, \`center\`, \`flex-end\`, \`space-between\`, \`space-around\`, \`space-evenly\`.
+- **\`align-items\`** (Cross Axis alignment): \`stretch\`, \`flex-start\`, \`center\`, \`flex-end\`, \`baseline\`.
+
+### 3. Flex Wrapping & Item Properties
+- **\`flex-wrap: wrap;\`:** இடம் போதாதபோது items அடுத்த வரிக்கு செல்ல உதவும்.
+- **\`gap\`:** Items-க்கு இடையே சீரான இடைவெளி (\`gap: 1rem;\`) கொடுக்க margin-க்கு பதிலாகப் பயன்படுகிறது.
+- **\`flex: 1\` (\`flex-grow\`, \`flex-shrink\`, \`flex-basis\`):** மீதமுள்ள இடத்தை items எப்படிப் பகிர்ந்து கொள்ள வேண்டும் என்பதைத் தீர்மானிக்கிறது.
+- **நெடுஞ்சாலை (Navbar) & Card Row:** \`justify-content: space-between; align-items: center;\` கொண்டு responsive navbar எளிதாக உருவாக்கலாம்.`,
+    keyTakeaways: [
+      'Flexbox is a 1D layout model ideal for navbars, toolbars, centering, and card rows.',
+      'justify-content aligns along the Main Axis; align-items aligns along the Cross Axis.',
+      'Use gap instead of margin hacks to space flex items cleanly.',
+      'flex: 1 (grow: 1, shrink: 1, basis: 0%) distributes remaining space equally.',
+    ],
+    practicePrograms: [
+      {
+        title: 'Program 1: Responsive Flex Navbar',
+        language: 'css',
+        code: `.navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 1rem 2rem;\n  background: #0f172a;\n  color: #fff;\n}\n.nav-links {\n  display: flex;\n  gap: 1.5rem;\n  list-style: none;\n}`,
+        expectedOutput: 'Brand logo on the left, evenly spaced navigation links vertically centered on the right.',
+        explanation: 'Uses space-between on the navbar container and gap on the inner flex link list.',
+      },
+      {
+        title: 'Program 2: Equal-Height Flex Card Row',
+        language: 'css',
+        code: `.card-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1.25rem;\n}\n.card {\n  flex: 1 1 260px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}`,
+        expectedOutput: 'Wrapping responsive cards that stay equal height and pin footer buttons to the bottom.',
+        explanation: 'Combines flex-basis 260px with nested column flex inside each card.',
+      },
+    ],
+  },
+  10: {
+    pptUrl: '/api/v1/curriculum/month-01/week-02/day-010/DAY_010_PRESENTATION.pptx',
+    tamilNotesMarkdown: `### 1. CSS Grid & Responsive Design (2D Layout & Media Queries)
+- **2D Layout System:** Flexbox 1D என்றால், **CSS Grid** என்பது **Two-Dimensional (2D)** layout system. ஒரே நேரத்தில் **Rows மற்றும் Columns** இரண்டையும் கட்டுப்படுத்தலாம்.
+- **\`fr\` Unit (Fractional Unit):** Available space-ஐ விகிதாச்சாரப்படி பிரிக்க \`1fr 2fr 1fr\` எனப் பயன்படுத்தலாம்.
+
+### 2. Zero-Media-Query Responsive Grid
+- **\`repeat(auto-fit, minmax(260px, 1fr))\`:** இது நவீன CSS-இன் மிகச் சிறந்த trick! Screen அளவுக்கு ஏற்ப தானாகவே 1, 2, 3, அல்லது 4 columns-ஆக மாறும்; தனி Media Query தேவையில்லை.
+- **\`grid-template-areas\`:** Page layout-ஐ (\`header\`, \`sidebar\`, \`main\`, \`footer\`) வரைபடம் போலப் பெயரிட்டு அமைக்கலாம்.
+
+### 3. Mobile-First Media Queries
+- சிறிய screen (Mobile) styles-ஐ முதலில் எழுதி, பெரிய screen-களுக்கு **\`@media (min-width: 768px)\`** மற்றும் **\`@media (min-width: 1024px)\`** சேர்ப்பதே **Mobile-First** அணுகுமுறை.
+- **Responsive Units:** \`%\`, \`rem\`, \`vw\`, \`vh\`, மற்றும் \`clamp(1rem, 2.5vw, 2rem)\` மூலம் fluid typography அமைக்கலாம்.`,
+    keyTakeaways: [
+      'CSS Grid excels at 2D page layouts (rows + columns simultaneously).',
+      'repeat(auto-fit, minmax(260px, 1fr)) creates responsive card grids without media queries.',
+      'Mobile-first CSS writes base mobile styles first and enhances upward with min-width media queries.',
+      'grid-template-areas makes complex dashboard layouts readable and easy to rearrange.',
+    ],
+    practicePrograms: [
+      {
+        title: 'Program 1: Auto-Fit Responsive Card Grid',
+        language: 'css',
+        code: `.grid-gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 1.5rem;\n}`,
+        expectedOutput: 'Cards automatically reflow from 1 column on mobile to 3-4 columns on desktop.',
+        explanation: 'auto-fit collapses empty tracks and minmax ensures cards never shrink below 250px.',
+      },
+      {
+        title: 'Program 2: Mobile-First Dashboard Layout',
+        language: 'css',
+        code: `.dashboard {\n  display: grid;\n  grid-template-areas: "header" "main" "sidebar" "footer";\n  gap: 1rem;\n}\n@media (min-width: 768px) {\n  .dashboard {\n    grid-template-columns: 240px 1fr;\n    grid-template-areas: "header header" "sidebar main" "footer footer";\n  }\n}`,
+        expectedOutput: 'Single-column stacked layout on mobile; 240px sidebar + main area on tablet/desktop.',
+        explanation: 'Uses named grid areas rearranged inside a min-width: 768px media query.',
+      },
+    ],
+  },
+  11: {
+    pptUrl: '/api/v1/curriculum/month-01/week-02/day-011/DAY_011_PRESENTATION.pptx',
+    tamilNotesMarkdown: `### 1. Tailwind CSS என்றால் என்ன? (Utility-First CSS)
+- **Utility-First Approach:** தனித்தனி CSS class பெயர்கள் (\`.btn-primary\`, \`.card-box\`) எழுதுவதற்குப் பதிலாக, HTML-லேயே சிறிய utility classes (\`px-4 py-2 bg-indigo-600 text-white rounded-lg\`) பயன்படுத்துவது Tailwind CSS ஆகும்.
+- **வேகம் & Consistency:** 4px spacing scale (\`p-1\` = 4px, \`p-4\` = 16px) மற்றும் சீரான color palette (\`slate-900\`, \`indigo-600\`) உடனடியாகக் கிடைக்கும்.
+
+### 2. Tailwind-இல் Flexbox, Grid & Responsive Prefixes
+- **Flex & Grid:** \`flex items-center justify-between gap-4\` மற்றும் \`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6\`.
+- **Responsive Breakpoints (Mobile-First):**
+  - Default (prefix இல்லை) = Mobile
+  - \`sm:\` (640px+), \`md:\` (768px+), \`lg:\` (1024px+), \`xl:\` (1280px+)
+- **Interactive States:** \`hover:bg-indigo-700\`, \`focus:ring-2\`, \`active:scale-95\`, \`transition\`.
+
+### 3. Dark Mode & Arbitrary Values
+- **\`dark:\` Prefix:** \`dark:bg-slate-900 dark:text-slate-100\` மூலம் எளிதாக Dark Mode சேர்க்கலாம்.
+- **Arbitrary Values:** தேவைப்பட்டால் \`w-[340px]\` அல்லது \`bg-[#1e293b]\` என சதுர அடைப்புக்குறிக்குள் துல்லியமான மதிப்புகளைக் கொடுக்கலாம்.`,
+    keyTakeaways: [
+      'Tailwind CSS applies single-purpose utility classes directly in HTML for rapid UI building.',
+      'Responsive prefixes (sm:, md:, lg:) follow mobile-first min-width breakpoints.',
+      'State variants (hover:, focus:, dark:) remove the need to write custom CSS pseudo-classes.',
+      'Consistent spacing (4px scale) and color tokens prevent design drift across large teams.',
+    ],
+    practicePrograms: [
+      {
+        title: 'Program 1: Tailwind Responsive Feature Grid',
+        language: 'html',
+        code: `<section class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">\n  <article class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition">\n    <h3 class="text-lg font-bold text-slate-900">Fast Development</h3>\n    <p class="mt-2 text-sm text-slate-600">Build responsive UIs without context switching.</p>\n  </article>\n</section>`,
+        expectedOutput: '1-column mobile, 2-column tablet, 3-column desktop card grid with hover elevation.',
+        explanation: 'Combines grid-cols-1 md:grid-cols-2 lg:grid-cols-3 with spacing and shadow utilities.',
+      },
+      {
+        title: 'Program 2: Tailwind Accessible CTA Button',
+        language: 'html',
+        code: `<button class="px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 active:scale-95 transition">\n  Enroll Now\n</button>`,
+        expectedOutput: 'Indigo button with hover darkening, keyboard focus ring, and subtle press feedback.',
+        explanation: 'Uses hover, focus, and active state prefixes in one utility list.',
+      },
+    ],
+  },
+  12: {
+    pptUrl: '/api/v1/curriculum/month-01/week-02/day-012/DAY_012_PRESENTATION.pptx',
+    tamilNotesMarkdown: `### 1. Project Lab P01: Responsive Developer Portfolio
+- **நோக்கம்:** Week 1 & Week 2-இல் கற்ற **Semantic HTML5**, **CSS Box Model**, **Flexbox**, **CSS Grid**, மற்றும் **Mobile-First Media Queries** அனைத்தையும் ஒருங்கிணைத்து ஒரு முழுமையான **Developer Portfolio Website** உருவாக்குதல்.
+
+### 2. Portfolio Architecture & Sections
+1. **Sticky Semantic Header & Navbar (Flexbox):** Brand logo + navigation links (\`About\`, \`Skills\`, \`Projects\`, \`Contact\`).
+2. **Hero Section (Flex/Grid):** சுய அறிமுகம், CTA buttons, மற்றும் profile card.
+3. **Skills Grid (CSS Grid):** \`repeat(auto-fit, minmax(220px, 1fr))\` கொண்டு Frontend, Backend, Tools cards.
+4. **Projects Showcase (CSS Grid + Flexbox):** ஒவ்வொரு project card-இலும் image, description, tech tags, மற்றும் Live/GitHub links.
+5. **Accessible Contact Form & Footer:** Proper \`<label>\`, \`required\`, focus states, மற்றும் semantic \`<footer>\`.
+
+### 3. Quality & Accessibility Checklist
+- ஒரே ஒரு \`<h1>\`, சரியான heading hierarchy (\`h1 -> h2 -> h3\`).
+- Keyboard Tab navigation மற்றும் visible \`:focus-visible\` outline.
+- 375px (Mobile), 768px (Tablet), 1280px (Desktop) ஆகிய மூன்று அளவுகளிலும் horizontal scroll (\`overflow-x\`) இல்லாமல் இருக்க வேண்டும்.`,
+    keyTakeaways: [
+      'P01 integrates Semantic HTML5, CSS Variables, Flexbox, and CSS Grid into one production portfolio.',
+      'Use Flexbox for 1D navbars and tag pills; use CSS Grid for 2D project and skill galleries.',
+      'Accessibility requires semantic landmarks, alt text, form labels, and visible focus outlines.',
+      'Verify zero horizontal overflow across 375px, 768px, and 1280px viewports before shipping.',
+    ],
+    practicePrograms: [
+      {
+        title: 'Program 1: CSS Design Tokens & Smooth Scroll Base',
+        language: 'css',
+        code: `:root {\n  --bg: #0f172a;\n  --surface: #1e293b;\n  --accent: #38bdf8;\n  --text: #f8fafc;\n}\nhtml { scroll-behavior: smooth; }\nbody { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }`,
+        expectedOutput: 'Consistent dark-slate portfolio theme with smooth anchor scrolling.',
+        explanation: 'Centralizes theme colors in :root custom properties for maintainability.',
+      },
+      {
+        title: 'Program 2: Portfolio Projects Showcase Grid',
+        language: 'css',
+        code: `.projects-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\n  gap: 1.5rem;\n}\n.project-card {\n  background: var(--surface);\n  border-radius: 12px;\n  padding: 1.5rem;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}`,
+        expectedOutput: 'Responsive project cards that align action links cleanly at the bottom.',
+        explanation: 'Pairs CSS Grid auto-fit columns with a vertical Flexbox card interior.',
+      },
+    ],
+  },
 };
 
 export function enrichLesson(dayNumber, monthNumber, weekNumber, title) {

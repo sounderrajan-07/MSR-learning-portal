@@ -6,7 +6,7 @@
 | ID | Month | Week | Project Title | Category | Difficulty | Spec Status | Code Status | Last Updated |
 |---|---|---|---|---|---|---|---|---|
 | P00 | M1 | W1 | Personal Semantic HTML5 Developer Portfolio | Foundation | Beginner | READY TO TEACH | CODE VERIFIED | 2026-11-29 |
-| P01 | M1 | W2 | Personal HTML & CSS Portfolio Website | Mini Project | Beginner | NOT STARTED | NOT STARTED | 2026-11-29 |
+| P01 | M1 | W2 | Personal HTML & CSS Portfolio Website | Mini Project | Beginner | READY TO TEACH | CODE VERIFIED | 2026-11-29 |
 | P02 | M1 | W3 | Interactive Web Calculator | Mini Project | Beginner | NOT STARTED | NOT STARTED | 2026-11-29 |
 | P03 | M1 | W3 | Number Guessing Game (DOM + Logic) | Mini Project | Beginner | NOT STARTED | NOT STARTED | 2026-11-29 |
 | P04 | M1 | W4 | Todo Application with Local Storage | Major (M1) | Beginner+ | NOT STARTED | NOT STARTED | 2026-11-29 |

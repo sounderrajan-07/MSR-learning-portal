@@ -29,7 +29,12 @@ export function createApp() {
   app.use(helmet());
   app.use(
     cors({
-      origin: env.clientUrl,
+      origin: (origin, cb) => {
+        if (!origin || origin === env.clientUrl || origin.endsWith('.vercel.app') || origin.startsWith('http://localhost:')) {
+          return cb(null, true);
+        }
+        return cb(null, env.clientUrl);
+      },
       credentials: true,
     })
   );

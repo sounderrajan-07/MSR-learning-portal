@@ -1,7 +1,7 @@
-import { connectDB } from '../server/config/db.js';
-import { createApp } from '../server/app.js';
-import { seedDatabase } from '../server/seeders/seed.js';
-import { User } from '../server/models/index.js';
+import { connectDB } from './config/db.js';
+import { createApp } from './app.js';
+import { seedDatabase } from './seeders/seed.js';
+import { User } from './models/index.js';
 
 let appPromise = null;
 

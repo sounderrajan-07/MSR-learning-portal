@@ -1,0 +1,9 @@
+{
+  "name": "MSR Learning Portal",
+  "short_name": "MSR Portal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#1D4ED8",
+  "description": "Technical Courses & Coding LMS"
+}

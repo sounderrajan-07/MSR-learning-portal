@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Aarav Patel</title>
+    <meta
+      name="description"
+      content="Contact Aarav Patel for freelance web projects, internships, or developer collaboration."
+    />
+    <meta property="og:title" content="Contact | Aarav Patel" />
+    <meta
+      property="og:description"
+      content="Send a project inquiry or connect with Aarav Patel."
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Contact Me</h1>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>Send an Inquiry</h2>
+        <form action="/contact" method="post">
+          <fieldset>
+            <legend>Your Details</legend>
+            <div>
+              <label for="full-name">Full Name</label>
+              <input
+                id="full-name"
+                name="fullName"
+                type="text"
+                required
+                minlength="2"
+              />
+            </div>
+            <div>
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+            <div>
+              <label for="inquiry-type">Inquiry Type</label>
+              <select id="inquiry-type" name="inquiryType" required>
+                <option value="">-- Choose an option --</option>
+                <option value="freelance">Freelance Website</option>
+                <option value="job">Internship / Junior Role</option>
+                <option value="collab">Open-Source Collaboration</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend>Estimated Budget</legend>
+              <label>
+                <input type="radio" name="budget" value="starter" required />
+                Starter
+              </label>
+              <label>
+                <input type="radio" name="budget" value="standard" />
+                Standard
+              </label>
+              <label>
+                <input type="radio" name="budget" value="pro" />
+                Pro
+              </label>
+            </fieldset>
+            <div>
+              <label for="message">Project Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                minlength="15"
+              ></textarea>
+            </div>
+          </fieldset>
+          <button type="submit">Send Inquiry</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Direct Email:
+        <a href="mailto:aarav@example.com">aarav@example.com</a>
+      </p>
+    </footer>
+  </body>
+</html>

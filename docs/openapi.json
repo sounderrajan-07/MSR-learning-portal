@@ -1,0 +1,40 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MSR Learning Portal API",
+    "version": "1.0.0",
+    "description": "REST API for MSR Learning Portal LMS (Auth, Courses, Lessons, Problems, Playground, Assignments, Streaks, Certificates, Admin & Revenue)."
+  },
+  "servers": [{ "url": "/api/v1" }],
+  "paths": {
+    "/health": { "get": { "summary": "API Healthcheck" } },
+    "/public/landing": { "get": { "summary": "Public landing page courses, testimonials, stats" } },
+    "/public/contact": { "post": { "summary": "Submit contact inquiry" } },
+    "/auth/login": { "post": { "summary": "Login with email & password (JWT + HttpOnly refresh cookie)" } },
+    "/auth/register": { "post": { "summary": "Register student account (respects admin signupMode)" } },
+    "/auth/refresh": { "post": { "summary": "Rotate refresh token and issue new access token" } },
+    "/auth/logout": { "post": { "summary": "Logout and invalidate active session" } },
+    "/auth/me": { "get": { "summary": "Get current authenticated user" } },
+    "/student/dashboard": { "get": { "summary": "Get student dashboard KPIs, courses, streak, charts" } },
+    "/student/profile": { "put": { "summary": "Update student profile & preferences" } },
+    "/courses/my-courses": { "get": { "summary": "List enrolled and locked courses" } },
+    "/courses/{courseId}/content": { "get": { "summary": "Get course roadmap, modules, lessons, problems (Enrolled only)" } },
+    "/courses/{courseId}/lessons/{lessonId}": { "get": { "summary": "Get daily lesson markdown, notes, bookmark status" } },
+    "/courses/{courseId}/lessons/{lessonId}/complete": { "post": { "summary": "Toggle lesson completion, XP, and streak" } },
+    "/playground/run": { "post": { "summary": "Execute JS/Python/C/C++ code via Judge0 or local runner" } },
+    "/courses/{courseId}/problems/{problemId}/submit": { "post": { "summary": "Auto-evaluate coding/MCQ/short-answer submission" } },
+    "/assignments/my": { "get": { "summary": "List homework and final project milestones" } },
+    "/courses/{courseId}/assignments/{assignmentId}/submit": { "post": { "summary": "Submit assignment file/links/text" } },
+    "/gamification/summary": { "get": { "summary": "Get streak heatmap, freezes, badges, certificates" } },
+    "/courses/{courseId}/certificate/claim": { "post": { "summary": "Claim PDF certificate upon 100% completion" } },
+    "/certificates/verify/{verificationId}": { "get": { "summary": "Publicly verify a certificate" } },
+    "/payments/create-order": { "post": { "summary": "Create Razorpay or Mock payment order" } },
+    "/payments/verify": { "post": { "summary": "Verify payment, enroll student & issue PDF invoice" } },
+    "/ai/assistant": { "post": { "summary": "Ask AI Study Assistant (lesson context / hint-only mode)" } },
+    "/admin/overview": { "get": { "summary": "Admin KPI dashboard & analytics" } },
+    "/admin/students": { "get": { "summary": "List/search/filter students" }, "post": { "summary": "Create student" } },
+    "/admin/courses": { "get": { "summary": "List all courses" }, "post": { "summary": "Create course" } },
+    "/admin/submissions": { "get": { "summary": "List student assignment submissions" } },
+    "/admin/payments": { "get": { "summary": "List payments & revenue totals" } }
+  }
+}

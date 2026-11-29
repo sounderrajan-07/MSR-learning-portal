@@ -1,0 +1,33 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+h1 {
+  font-size: 2.25rem;
+  color: #0f172a;
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: #475569;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #1e40af;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #93c5fd;
+}

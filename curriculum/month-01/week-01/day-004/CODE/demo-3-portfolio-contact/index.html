@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Aarav Patel</title>
+  </head>
+  <body>
+    <header>
+      <h1>Contact Aarav Patel</h1>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <h2>Send a Message</h2>
+        <form action="/contact" method="post">
+          <div>
+            <label for="sender-name">Your Name</label>
+            <input id="sender-name" name="name" type="text" required minlength="2" />
+          </div>
+          <div>
+            <label for="sender-email">Your Email</label>
+            <input id="sender-email" name="email" type="email" required />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required minlength="10"></textarea>
+          </div>
+          <button type="submit">Send Inquiry</button>
+        </form>
+      </section>
+    </main>
+    <footer><p>&copy; 2026 Aarav Patel</p></footer>
+  </body>
+</html>

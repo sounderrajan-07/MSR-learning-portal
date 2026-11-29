@@ -1,0 +1,18 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+p {
+  color: #334155;
+}
+
+.highlight {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+#special {
+  color: #059669;
+}

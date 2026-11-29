@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 4 - Course Registration</title>
+  </head>
+  <body>
+    <main>
+      <h1>MERN Cohort Registration</h1>
+      <form action="/register" method="post">
+        <fieldset>
+          <legend>Student Details</legend>
+          <div>
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="fullName" type="text" required minlength="2" />
+          </div>
+          <div>
+            <label for="track">Preferred Track</label>
+            <select id="track" name="track" required>
+              <option value="">-- Select --</option>
+              <option value="weekday">Weekday Morning</option>
+              <option value="weekend">Weekend Fast-Track</option>
+            </select>
+          </div>
+          <p>Experience Level:</p>
+          <label><input type="radio" name="level" value="beginner" required /> Absolute Beginner</label>
+          <label><input type="radio" name="level" value="intermediate" /> Some Coding</label>
+          <div>
+            <label><input type="checkbox" name="newsletter" value="yes" /> Send weekly study tips</label>
+          </div>
+          <div>
+            <label for="goals">Learning Goals</label>
+            <textarea id="goals" name="goals" rows="3"></textarea>
+          </div>
+        </fieldset>
+        <button type="submit">Register</button>
+      </form>
+    </main>
+  </body>
+</html>

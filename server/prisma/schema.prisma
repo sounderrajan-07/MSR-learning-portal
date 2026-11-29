@@ -228,8 +228,9 @@ model Progress {
   completedLessons Json     @default("[]")
   solvedProblems   Json     @default("[]")
   bookmarks        Json     @default("[]")
-  personalNotes    Json     @default("[]")
-  createdAt        DateTime @default(now())
+  personalNotes     Json     @default("[]")
+  completionPercent Float    @default(0)
+  createdAt         DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
   @@unique([student, course])
@@ -437,6 +438,7 @@ model Setting {
   singleActiveSession      Boolean  @default(false)
   lockSolutionUntilAttempt Boolean  @default(true)
   streakRules              Json     @default("{}")
+  testimonials             Json     @default("[]")
   createdAt                DateTime @default(now())
   updatedAt                DateTime @updatedAt
 }

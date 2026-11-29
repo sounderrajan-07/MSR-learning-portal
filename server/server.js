@@ -3,12 +3,14 @@ import { connectDB } from './config/db.js';
 import { createApp } from './app.js';
 import { seedDatabase } from './seeders/seed.js';
 import { startStreakJobs } from './jobs/streak.job.js';
+import { User } from './models/index.js';
 
 async function bootstrap() {
-  const { isMemory } = await connectDB();
+  await connectDB();
 
-  // In-memory DB starts empty on each boot, so seed automatically
-  if (isMemory) {
+  // Auto-seed Neon PostgreSQL if database is fresh (no users yet)
+  const existingUsers = await User.countDocuments();
+  if (existingUsers === 0) {
     await seedDatabase({ silent: false });
   }
 

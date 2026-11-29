@@ -1,7 +1,7 @@
 {
   "version": 2,
   "installCommand": "npm --prefix client install && npm --prefix server install",
-  "buildCommand": "npm --prefix client run build",
+  "buildCommand": "npm --prefix server exec prisma generate && npm --prefix client run build",
   "outputDirectory": "client/dist",
   "functions": {
     "api/index.js": {

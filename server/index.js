@@ -3,34 +3,24 @@ import { createApp } from './app.js';
 import { seedDatabase } from './seeders/seed.js';
 import { User } from './models/index.js';
 
-let appPromise = null;
+let dbReadyPromise = null;
 
-async function getApp() {
-  if (!appPromise) {
-    appPromise = (async () => {
+async function ensureDb() {
+  if (!dbReadyPromise) {
+    dbReadyPromise = (async () => {
       await connectDB();
       const existingUsers = await User.countDocuments();
       if (existingUsers === 0) {
         await seedDatabase({ silent: true });
       }
-      return createApp();
     })().catch((err) => {
-      appPromise = null;
+      dbReadyPromise = null;
       throw err;
     });
   }
-  return appPromise;
+  return dbReadyPromise;
 }
 
-export default async function handler(req, res) {
-  try {
-    const app = await getApp();
-    return app(req, res);
-  } catch (err) {
-    console.error('[Vercel Handler Error]', err);
-    return res.status(500).json({
-      success: false,
-      message: err?.message || 'Internal server error',
-    });
-  }
-}
+const app = createApp({ ensureDb });
+
+export default app;

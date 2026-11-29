@@ -23,7 +23,7 @@ import communityRoutes from './routes/community.routes.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export function createApp() {
+export function createApp({ ensureDb } = {}) {
   const app = express();
 
   app.use(helmet());
@@ -53,8 +53,24 @@ export function createApp() {
       message: 'MSR Learning Portal API is healthy',
       timestamp: new Date().toISOString(),
       timezone: env.timezone,
+      hasDatabaseUrl: Boolean(env.databaseUrl || process.env.DATABASE_URL),
     });
   });
+
+  if (ensureDb) {
+    app.use('/api', async (_req, res, next) => {
+      try {
+        await ensureDb();
+        return next();
+      } catch (err) {
+        console.error('[DB Init Error]', err);
+        return res.status(500).json({
+          success: false,
+          message: err?.message || 'Database connection failed',
+        });
+      }
+    });
+  }
 
   app.use('/uploads', express.static(path.resolve(__dirname, './uploads')));
   app.use('/curriculum', express.static(path.resolve(__dirname, '../curriculum')));

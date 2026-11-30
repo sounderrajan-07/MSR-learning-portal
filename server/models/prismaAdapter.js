@@ -316,44 +316,73 @@ export function createPrismaModel(modelName, delegateKey, refMap = {}) {
     async insertMany(items = []) {
       return this.create(items);
     },
-    async findByIdAndUpdate(id, update, _opts = {}) {
-      const existing = await delegate.findUnique({ where: { id: String(normalizeId(id)) } });
-      if (!existing) return null;
-      const data = buildUpdateData(existing, update);
-      const updated = await delegate.update({ where: { id: existing.id }, data });
-      return attachDocHelpers(updated, modelName, delegate, false);
+    findByIdAndUpdate(id, update, _opts = {}) {
+      return new PrismaQuery(
+        async () => {
+          const existing = await delegate.findUnique({ where: { id: String(normalizeId(id)) } });
+          if (!existing) return null;
+          const data = buildUpdateData(existing, update);
+          return delegate.update({ where: { id: existing.id }, data });
+        },
+        modelName,
+        delegate,
+        refMap,
+        true
+      );
     },
-    async findOneAndUpdate(filter, update, opts = {}) {
-      const where = toPrismaWhere(filter);
-      const existing = await delegate.findFirst({ where });
-      if (!existing) {
-        if (!opts.upsert) return null;
-        const base = {};
-        for (const [k, v] of Object.entries(filter || {})) {
-          if (!k.startsWith('$') && (typeof v !== 'object' || v === null)) {
-            base[k === '_id' ? 'id' : k] = v;
+    findOneAndUpdate(filter, update, opts = {}) {
+      return new PrismaQuery(
+        async () => {
+          const where = toPrismaWhere(filter);
+          const existing = await delegate.findFirst({ where });
+          if (!existing) {
+            if (!opts.upsert) return null;
+            const base = {};
+            for (const [k, v] of Object.entries(filter || {})) {
+              if (!k.startsWith('$') && (typeof v !== 'object' || v === null)) {
+                base[k === '_id' ? 'id' : k] = v;
+              }
+            }
+            const merged = { ...base, ...buildUpdateData({}, update) };
+            return delegate.create({ data: sanitizeInput(merged) });
           }
-        }
-        const merged = { ...base, ...buildUpdateData({}, update) };
-        const created = await delegate.create({ data: sanitizeInput(merged) });
-        return attachDocHelpers(created, modelName, delegate, false);
-      }
-      const data = buildUpdateData(existing, update);
-      const updated = await delegate.update({ where: { id: existing.id }, data });
-      return attachDocHelpers(updated, modelName, delegate, false);
+          const data = buildUpdateData(existing, update);
+          return delegate.update({ where: { id: existing.id }, data });
+        },
+        modelName,
+        delegate,
+        refMap,
+        true
+      );
     },
-    async findByIdAndDelete(id) {
-      const existing = await delegate.findUnique({ where: { id: String(normalizeId(id)) } });
-      if (!existing) return null;
-      await delegate.delete({ where: { id: existing.id } });
-      return attachDocHelpers(existing, modelName, delegate, false);
+    findByIdAndDelete(id) {
+      return new PrismaQuery(
+        async () => {
+          const existing = await delegate.findUnique({ where: { id: String(normalizeId(id)) } });
+          if (!existing) return null;
+          await delegate.delete({ where: { id: existing.id } });
+          return existing;
+        },
+        modelName,
+        delegate,
+        refMap,
+        true
+      );
     },
-    async findOneAndDelete(filter) {
-      const where = toPrismaWhere(filter);
-      const existing = await delegate.findFirst({ where });
-      if (!existing) return null;
-      await delegate.delete({ where: { id: existing.id } });
-      return attachDocHelpers(existing, modelName, delegate, false);
+    findOneAndDelete(filter) {
+      return new PrismaQuery(
+        async () => {
+          const where = toPrismaWhere(filter);
+          const existing = await delegate.findFirst({ where });
+          if (!existing) return null;
+          await delegate.delete({ where: { id: existing.id } });
+          return existing;
+        },
+        modelName,
+        delegate,
+        refMap,
+        true
+      );
     },
     async deleteMany(filter = {}) {
       const where = toPrismaWhere(filter);

@@ -228,9 +228,10 @@ model Progress {
   completedLessons Json     @default("[]")
   solvedProblems   Json     @default("[]")
   bookmarks        Json     @default("[]")
-  personalNotes     Json     @default("[]")
-  completionPercent Float    @default(0)
-  createdAt         DateTime @default(now())
+  personalNotes      Json     @default("[]")
+  completionPercent  Float    @default(0)
+  lastAccessedLesson String?
+  createdAt          DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
   @@unique([student, course])

@@ -119,13 +119,25 @@ function applySelect(doc, selectStr) {
   const parts = selectStr.trim().split(/\s+/).filter(Boolean);
   const excludes = parts.filter((p) => p.startsWith('-')).map((p) => p.slice(1));
   const includes = parts.filter((p) => !p.startsWith('-') && !p.startsWith('+'));
+  if (excludes.length === 0 && includes.length === 0) return doc;
+
+  let out;
   if (includes.length > 0) {
-    const out = { _id: doc._id, id: doc.id };
+    out = { _id: doc._id, id: doc.id };
     for (const f of includes) out[f] = doc[f];
-    return out;
+  } else {
+    out = { ...doc };
+    for (const f of excludes) delete out[f];
   }
-  const out = { ...doc };
-  for (const f of excludes) delete out[f];
+
+  for (const method of ['save', 'comparePassword', 'isLocked']) {
+    if (typeof doc[method] === 'function') {
+      Object.defineProperty(out, method, {
+        enumerable: false,
+        value: doc[method],
+      });
+    }
+  }
   return out;
 }
 

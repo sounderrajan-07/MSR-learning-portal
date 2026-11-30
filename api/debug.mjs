@@ -1,13 +1,8 @@
-// Diagnostic: test each import that app.js makes
+// Diagnostic: test each server route/middleware import (resolving from server/)
 export default async function handler(req, res) {
   const results = [];
   const imports = [
-    ['express', 'express'],
-    ['cors', 'cors'],
-    ['helmet', 'helmet'],
-    ['morgan', 'morgan'],
-    ['cookie-parser', 'cookie-parser'],
-    ['compression', 'compression'],
+    ['middleware/error.middleware.js', '../server/middleware/error.middleware.js'],
     ['routes/auth.routes.js', '../server/routes/auth.routes.js'],
     ['routes/course.routes.js', '../server/routes/course.routes.js'],
     ['routes/admin.routes.js', '../server/routes/admin.routes.js'],
@@ -18,15 +13,16 @@ export default async function handler(req, res) {
     ['routes/gamification.routes.js', '../server/routes/gamification.routes.js'],
     ['routes/revenue.routes.js', '../server/routes/revenue.routes.js'],
     ['routes/community.routes.js', '../server/routes/community.routes.js'],
-    ['middleware/error.middleware.js', '../server/middleware/error.middleware.js'],
+    ['app.js', '../server/app.js'],
+    ['seeders/seed.js', '../server/seeders/seed.js'],
   ];
 
-  for (const [name, path] of imports) {
+  for (const [name, modPath] of imports) {
     try {
-      await import(path);
+      await import(modPath);
       results.push({ module: name, ok: true });
     } catch (e) {
-      results.push({ module: name, ok: false, error: e.message.substring(0, 200) });
+      results.push({ module: name, ok: false, error: e.message.substring(0, 300) });
       return res.status(200).json({ failedAt: name, results });
     }
   }

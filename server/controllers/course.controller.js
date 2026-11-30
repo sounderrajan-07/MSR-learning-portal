@@ -1,8 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import PDFDocument from 'pdfkit';
-import PptxGenJS from 'pptxgenjs';
 import { Course, Module, Lesson, Problem, Assignment, Enrollment, Progress, User, Streak, Badge } from '../models/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -23,6 +21,7 @@ export const downloadLessonPdf = asyncHandler(async (req, res) => {
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `attachment; filename="Day-${lesson.dayNumber}-Study-Notes.pdf"`);
 
+  const { default: PDFDocument } = await import('pdfkit');
   const doc = new PDFDocument({ margin: 48, size: 'A4' });
   doc.pipe(res);
 
@@ -82,6 +81,7 @@ export const downloadLessonPptx = asyncHandler(async (req, res) => {
   }
 
   // Otherwise dynamically build a styled 16:9 .pptx presentation for ANY of the 144 days
+  const { default: PptxGenJS } = await import('pptxgenjs');
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_16x9';
   pptx.author = 'MSR Learning Portal';

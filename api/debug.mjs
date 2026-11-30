@@ -1,31 +1,31 @@
-// Diagnostic: test each server route/middleware import (resolving from server/)
+// Diagnostic with string-literal dynamic imports so @vercel/nft bundles each one
 export default async function handler(req, res) {
   const results = [];
-  const imports = [
-    ['middleware/error.middleware.js', '../server/middleware/error.middleware.js'],
-    ['routes/auth.routes.js', '../server/routes/auth.routes.js'],
-    ['routes/course.routes.js', '../server/routes/course.routes.js'],
-    ['routes/admin.routes.js', '../server/routes/admin.routes.js'],
-    ['routes/public.routes.js', '../server/routes/public.routes.js'],
-    ['routes/student.routes.js', '../server/routes/student.routes.js'],
-    ['routes/problem.routes.js', '../server/routes/problem.routes.js'],
-    ['routes/assignment.routes.js', '../server/routes/assignment.routes.js'],
-    ['routes/gamification.routes.js', '../server/routes/gamification.routes.js'],
-    ['routes/revenue.routes.js', '../server/routes/revenue.routes.js'],
-    ['routes/community.routes.js', '../server/routes/community.routes.js'],
-    ['app.js', '../server/app.js'],
-    ['seeders/seed.js', '../server/seeders/seed.js'],
-  ];
-
-  for (const [name, modPath] of imports) {
+  const run = async (name, fn) => {
     try {
-      await import(modPath);
+      await fn();
       results.push({ module: name, ok: true });
+      return true;
     } catch (e) {
       results.push({ module: name, ok: false, error: e.message.substring(0, 300) });
-      return res.status(200).json({ failedAt: name, results });
+      res.status(200).json({ failedAt: name, results });
+      return false;
     }
-  }
+  };
+
+  if (!(await run('error.middleware', () => import('../server/middleware/error.middleware.js')))) return;
+  if (!(await run('auth.routes', () => import('../server/routes/auth.routes.js')))) return;
+  if (!(await run('course.routes', () => import('../server/routes/course.routes.js')))) return;
+  if (!(await run('admin.routes', () => import('../server/routes/admin.routes.js')))) return;
+  if (!(await run('public.routes', () => import('../server/routes/public.routes.js')))) return;
+  if (!(await run('student.routes', () => import('../server/routes/student.routes.js')))) return;
+  if (!(await run('problem.routes', () => import('../server/routes/problem.routes.js')))) return;
+  if (!(await run('assignment.routes', () => import('../server/routes/assignment.routes.js')))) return;
+  if (!(await run('gamification.routes', () => import('../server/routes/gamification.routes.js')))) return;
+  if (!(await run('revenue.routes', () => import('../server/routes/revenue.routes.js')))) return;
+  if (!(await run('community.routes', () => import('../server/routes/community.routes.js')))) return;
+  if (!(await run('app.js', () => import('../server/app.js')))) return;
+  if (!(await run('seed.js', () => import('../server/seeders/seed.js')))) return;
 
   res.status(200).json({ allPassed: true, results });
 }

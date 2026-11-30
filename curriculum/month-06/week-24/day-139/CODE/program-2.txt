@@ -1,0 +1,1 @@
+Full Stack Developer (MERN & Next.js) | React, TypeScript, Node.js, PostgreSQL, Docker | Building Scalable Web Apps

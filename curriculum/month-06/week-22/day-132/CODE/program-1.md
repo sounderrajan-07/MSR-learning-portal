@@ -1,0 +1,4 @@
+- [ ] Zero secrets or hardcoded localhost URLs
+- [ ] Input validation on both client & server
+- [ ] Loading, Error, and Empty states handled
+- [ ] Mobile 375px & Keyboard navigation verified

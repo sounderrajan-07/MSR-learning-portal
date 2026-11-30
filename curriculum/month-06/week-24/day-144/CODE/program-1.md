@@ -1,0 +1,4 @@
+- **Situation:** Vercel deployment failed with 500 FUNCTION_INVOCATION_FAILED.
+- **Task:** Diagnose and restore live production API.
+- **Action:** Isolated EROFS /uploads mkdir, lazy-loaded pptxgenjs, fixed Prisma adapter .lean().
+- **Result:** 100% live endpoints restored with automated smoke verification.

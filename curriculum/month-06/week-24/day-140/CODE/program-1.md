@@ -1,0 +1,1 @@
+- Engineered a multi-service MERN & PostgreSQL Learning Portal with JWT refresh rotation, RBAC, and automated PDF/PPTX generation, deployed on Vercel with CI checks.

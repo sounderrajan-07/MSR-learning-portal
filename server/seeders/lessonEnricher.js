@@ -3,6 +3,22 @@
  * and /api/v1/curriculum PPT/Slides paths for all 144 MERN Stack lessons.
  */
 
+import { MONTH1_WEEK34_DAYS } from './data/month1Week34.js';
+import { MONTH2_DAYS } from './data/month2.js';
+import { MONTH3_DAYS } from './data/month3.js';
+import { MONTH4_DAYS } from './data/month4.js';
+import { MONTH5_DAYS } from './data/month5.js';
+import { MONTH6_DAYS } from './data/month6.js';
+
+const AUTHORED_DAYS = {
+  ...MONTH1_WEEK34_DAYS,
+  ...MONTH2_DAYS,
+  ...MONTH3_DAYS,
+  ...MONTH4_DAYS,
+  ...MONTH5_DAYS,
+  ...MONTH6_DAYS,
+};
+
 const RICH_DAYS = {
   1: {
     pptUrl: '/api/v1/curriculum/month-01/week-01/day-001/DAY_001_PRESENTATION.pptx',
@@ -559,6 +575,18 @@ Protocol      Domain            Path     Query
 export function enrichLesson(dayNumber, monthNumber, weekNumber, title) {
   if (RICH_DAYS[dayNumber]) {
     return RICH_DAYS[dayNumber];
+  }
+  const authored = AUTHORED_DAYS[dayNumber];
+  if (authored) {
+    const mPad = String(monthNumber).padStart(2, '0');
+    const wPad = String(weekNumber).padStart(2, '0');
+    const dPad = String(dayNumber).padStart(3, '0');
+    return {
+      pptUrl: `/api/v1/curriculum/month-${mPad}/week-${wPad}/day-${dPad}/DAY_${dPad}_PRESENTATION.pptx`,
+      tamilNotesMarkdown: authored.tamilNotesMarkdown,
+      keyTakeaways: authored.keyTakeaways,
+      practicePrograms: authored.practicePrograms,
+    };
   }
   return {
     pptUrl: '',

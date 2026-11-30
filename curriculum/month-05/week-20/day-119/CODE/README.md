@@ -1,0 +1,26 @@
+# Day 119 Code Demos — Integrating AI APIs (Gemini/OpenAI) Safely in Node/Express
+
+### Program 1: Safe Backend AI Prompt Guard
+```javascript
+function validatePrompt(prompt) {
+  const clean = String(prompt || '').trim();
+  if (!clean || clean.length > 2000) throw new Error('Prompt must be 1-2000 characters');
+  return clean;
+}
+console.log(validatePrompt('Explain React useEffect in Tamil'));
+```
+- **Expected Output:** `Explain React useEffect in Tamil`
+- **Explanation:** Caps prompt length before calling paid LLM endpoints.
+
+### Program 2: Safe JSON Extraction from LLM Text
+```javascript
+function safeParseAiJson(raw, fallback = null) {
+  try {
+    const stripped = raw.replace(/^```json|```$/g, '').trim();
+    return JSON.parse(stripped);
+  } catch { return fallback; }
+}
+console.log(safeParseAiJson('{"tip":"Use const"}'));
+```
+- **Expected Output:** `{ tip: 'Use const' }`
+- **Explanation:** Resiliently parses LLM JSON responses wrapped in markdown fences.
